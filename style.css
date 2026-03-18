@@ -1,0 +1,482 @@
+/* Базові налаштування */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Забороняємо скрол, якщо цитата з'явиться скраю */
+    position: relative; 
+}
+
+/* Контейнер для екранів */
+/* ОНОВЛЕНИЙ КОНТЕЙНЕР */
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    width: 350px;
+    z-index: 10;
+}
+
+
+/* Модальне вікно (Спливашка) */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.cancel-btn {
+    background-color: #6c757d;
+}
+.cancel-btn:hover {
+    background-color: #5a6268;
+}
+
+/* Клас для приховування елементів */
+.hidden {
+    display: none !important;
+}
+
+/* Стилі для полів та кнопок */
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #007bff;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.error {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* Стилі для посилань */
+.links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+.links-group {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    text-align: left;
+}
+
+.links-group h3 {
+    margin-top: 0;
+    color: #333;
+    font-size: 16px;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.links-group h3 i {
+    color: #007bff;
+    margin-right: 8px;
+}
+
+.links-group a {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    background: white;
+    color: #495057;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    border: 1px solid #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.links-group a i {
+    margin-right: 12px;
+    color: #6c757d;
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+.links-group a:hover {
+    background: #007bff;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.links-group a:hover i {
+    color: white;
+}
+
+/* Стилі для плаваючої цитати */
+.floating-quote {
+    position: absolute;
+    max-width: 280px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px;
+    border-left: 5px solid #ffc107;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    font-style: italic;
+    color: #444;
+    font-size: 14px;
+    z-index: 100; /* Тепер цитата завжди буде ПОВЕРХ усього */
+}
+
+
+
+
+/* НОВІ СТИЛІ ДЛЯ ДАШБОРДУ ТА КВАДРАТИКІВ (Додай в кінець файлу) */
+
+
+  
+.left-panel h2, .right-panel h2 {
+    margin-top: 0;
+    font-size: 20px;
+    color: #333;
+    text-align: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Сітка для квадратиків */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 квадратики в ряд */
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.grid-item {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 15px 5px;
+    text-align: center;
+    text-decoration: none;
+    color: #495057;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    height: 80px;
+}
+
+.grid-item i {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #6c757d; /* Базовий колір, якщо іконка без свого кольору */
+}
+
+.grid-item span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.grid-item:hover {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,123,255,0.3);
+}
+
+.grid-item:hover i {
+    color: white !important;
+}
+
+/* Кнопки */
+.add-btn {
+    background-color: #28a745;
+    margin-top: auto;
+}
+.add-btn:hover {
+    background-color: #218838;
+}
+
+.logout-btn {
+    margin-top: 30px;
+    background-color: #dc3545;
+}
+.logout-btn:hover {
+    background-color: #c82333;
+}
+
+
+
+
+/* ПОВНОЕКРАННИЙ ЛЕЙАУТ */
+.desktop-layout {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    background: transparent; /* Фон береться з body */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+/* ЛІВА ПАНЕЛЬ */
+.sidebar {
+    width: 280px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    justify-content: space-between;
+}
+
+.sidebar-title {
+    margin-top: 0;
+    text-align: center;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+    color: #333;
+}
+
+.sidebar-scroll-area {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.sidebar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.action-btn {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.add-color { background-color: #0d6efd; }
+.add-color:hover { background-color: #0b5ed7; }
+.delete-color { background-color: #dc3545; }
+.delete-color:hover { background-color: #c82333; }
+.logout-color { background-color: #343a40; }
+.logout-color:hover { background-color: #23272b; }
+
+/* ПРАВА РОБОЧА ЗОНА */
+.main-workspace {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+}
+
+/* ВЕРХНІ ІКОНКИ */
+.top-pinned-bar {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.pinned-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.pinned-icon:hover {
+    transform: translateY(-5px);
+    background: white;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+/* НИЖНІ ГРУПИ (ЗЕЛЕНІ) */
+.bottom-tabs-bar {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    background: rgba(255,255,255,0.8);
+    padding: 15px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.tab-btn {
+    padding: 10px 25px;
+    background: white;
+    color: #28a745;
+    border: 2px solid #28a745;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tab-btn.active, .tab-btn:hover {
+    background: #28a745;
+    color: white;
+}
+
+.edit-tabs-btn {
+    background: transparent;
+    border-color: #6c757d;
+    color: #6c757d;
+}
+.edit-tabs-btn:hover {
+    background: #6c757d;
+    color: white;
+}
+
+/* Щоб цитата виглядала як клікабельна */
+.floating-quote {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.floating-quote:hover {
+    transform: scale(1.05);
+}
+
+
+/* Сітка для доданих іконок в центрі екрану */
+.workspace-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 20px;
+    align-content: start;
+    flex-grow: 1;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.grid-item {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 20px 10px;
+    text-align: center;
+    text-decoration: none;
+    color: #495057;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    height: 100px;
+}
+
+.grid-item i {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.grid-item span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.grid-item:hover {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,123,255,0.3);
+}
+
+.grid-item:hover i {
+    color: white !important;
+}
+
+
+/* РЕЖИМ ВИДАЛЕННЯ (Трясіння) */
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-2deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(2deg); }
+    100% { transform: rotate(0deg); }
+}
+.delete-mode-active .grid-item { animation: shake 0.4s infinite; }
+.delete-mode-active .grid-item:hover { transform: none; box-shadow: none; }
+
+.delete-badge {
+    position: absolute; top: -10px; right: -10px; background: #dc3545; color: white;
+    border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center;
+    justify-content: center; font-weight: bold; cursor: pointer; opacity: 0; pointer-events: none;
+    transition: 0.2s; z-index: 10; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.delete-mode-active .delete-badge { opacity: 1; pointer-events: auto; }
+.delete-badge:hover { transform: scale(1.1); background: #c82333; }
+
+/* DRAG AND DROP (Перетягування) */
+.grid-item { position: relative; cursor: grab; }
+.grid-item:active { cursor: grabbing; }
+.grid-item.dragging { opacity: 0.4; transform: scale(0.95); border: 2px dashed #007bff; }

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мій Хаб</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="quote-box" class="floating-quote hidden">
+        <p id="quote-text">Завантаження цікавої думки...</p>
+    </div>
+
+    <div id="login-screen" class="container">
+        <h2 style="text-align: center;">Доступ до Хабу</h2>
+        <input type="password" id="password-input" placeholder="Введіть код доступу">
+        <button id="login-btn">Увійти</button>
+        <p id="error-message" class="error hidden">Неправильний код!</p>
+    </div>
+
+    <div id="main-content" class="desktop-layout hidden">
+    
+        <aside class="sidebar">
+            <div class="sidebar-scroll-area">
+                <h2 class="sidebar-title">Каталог</h2>
+                
+                <div class="links-group">
+                    <h3><i class="fas fa-graduation-cap"></i> Уроки та Матеріали</h3>
+                    <a href="#"><i class="fas fa-laptop-code"></i> Інформатика 5 клас</a>
+                    <a href="#"><i class="fas fa-gamepad"></i> Minecraft Education</a>
+                </div>
+
+                <div class="links-group">
+                    <h3><i class="fas fa-shield-alt"></i> Документація</h3>
+                    <a href="#"><i class="fas fa-fire-extinguisher"></i> Пожежна безпека</a>
+                    <a href="#"><i class="fas fa-file-alt"></i> Звіти LibreOffice</a>
+                </div>
+            </div>
+
+            <div class="sidebar-actions">
+                <button id="add-btn" class="action-btn add-color"><i class="fas fa-plus"></i> Додати ярлик</button>
+                <button id="delete-btn" class="action-btn delete-color"><i class="fas fa-trash"></i> Видалити ярлик</button>
+                <button id="logout-btn" class="action-btn logout-color"><i class="fas fa-lock"></i> Заблокувати хаб</button>
+            </div>
+        </aside>
+
+        <main class="main-workspace">
+            
+            <div class="top-pinned-bar">
+                <a href="https://youtube.com" target="_blank" class="pinned-icon"><i class="fab fa-youtube" style="color: #ff0000;"></i></a>
+                <a href="https://school.ts-inventor.org:8080/#/login" class="pinned-icon"><i class="fas fa-file-invoice-dollar" style="color: #28a745;"></i></a>
+                <a href="https://www.vilni.school/edus/" class="pinned-icon"><i class="fa fa-graduation-cap" style="color: #ffaa00;"></i></a>
+                <a href="#" class="pinned-icon"><i class="fas fa-cubes" style="color: #fd7e14;"></i></a>
+            </div>
+
+            <div class="workspace-content" id="workspace-grid">
+            </div> 
+
+            <div class="bottom-tabs-bar">
+                <button class="tab-btn active"><i class="fas fa-school"></i> Школа</button>
+                <button class="tab-btn"><i class="fas fa-folder-open"></i> Документи</button>
+                <button class="tab-btn edit-tabs-btn"><i class="fas fa-pen"></i> Редагувати групи</button>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="add-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Нове посилання</h3>
+            <input type="text" id="new-link-title" placeholder="Назва (напр. Таблиці)">
+            <input type="url" id="new-link-url" placeholder="URL (https://...)">
+            
+            <select id="new-link-icon" style="width: 90%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 16px;">
+                <option value="fas fa-link">🔗 Звичайне посилання</option>
+                <option value="fas fa-folder">📁 Папка</option>
+                <option value="fas fa-star">⭐ Важливе (Улюблене)</option>
+                <option value="fas fa-pen-to-square">✏️ Олівець (Редагування)</option>
+                
+                <option value="fas fa-file-word">📄 Текстовий документ (Word/Writer)</option>
+                <option value="fas fa-file-excel">📊 Таблиця (Excel/Calc)</option>
+                <option value="fas fa-file-powerpoint">📽️ Презентація (PowerPoint/Impress)</option>
+                <option value="fas fa-file-pdf">📑 PDF документ</option>
+                <option value="fas fa-file-alt">📝 Замітка / Звіт</option>
+                
+                <option value="fas fa-school">🏫 Школа / Класний журнал</option>
+                <option value="fas fa-laptop-code">💻 Урок інформатики</option>
+                <option value="fas fa-code">⌨️ Програмування / GitHub</option>
+                <option value="fas fa-gamepad">🎮 Гра (Minecraft Education)</option>
+                <option value="fas fa-cubes">🧱 3D Моделювання (BrickLink)</option>
+                <option value="fas fa-drafting-compass">📐 Креслення (AutoCAD)</option>
+                
+                <option value="fas fa-calendar-check">📅 Розклад / План</option>
+                <option value="fas fa-check-square">✅ Завдання (To-Do)</option>
+                <option value="fas fa-fire-extinguisher">🧯 Пожежна безпека / Охорона праці</option>
+                <option value="fas fa-shield-alt">🛡️ Інструкції / Документація</option>
+                
+                <option value="fab fa-youtube">▶️ Відео (YouTube)</option>
+                <option value="fas fa-image">🖼️ Зображення / Фото</option>
+                <option value="fas fa-music">🎵 Аудіо / Музика</option>
+            </select>
+
+            <div class="modal-actions">
+                <button id="save-link-btn">Зберегти</button>
+                <button id="cancel-link-btn" class="cancel-btn">Скасувати</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
